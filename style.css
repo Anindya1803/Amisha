@@ -1,0 +1,565 @@
+/* Global Styles */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@300;400;600&family=Dancing+Script:wght@700&family=Outfit:wght@300;500;700&display=swap');
+
+:root {
+    /* Giovanni Theme Colors (Refined) */
+    --gio-bg: #0d0b0a;
+    --gio-text: #e0d5c1;
+    --gio-accent: #c4a484;
+    /* More muted earth tone */
+
+    /* Creative / Abstract Theme Colors */
+    --creative-bg-dark: #1a0b15;
+    --creative-glass: rgba(255, 255, 255, 0.1);
+    --creative-glass-border: rgba(255, 255, 255, 0.2);
+    --creative-text: #fdfdfd;
+    --creative-primary: #ffbd59;
+    /* Vibrant yellow-ish gold */
+    --creative-secondary: #ff9aa2;
+    /* Pastel Pink */
+    --creative-accent: #b5ead7;
+    /* Minty pastel */
+    --creative-shadow: rgba(0, 0, 0, 0.25);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow-x: hidden;
+    font-family: 'Outfit', sans-serif;
+    /* Modern san-serif base */
+}
+
+/* =========================================
+   Page 1: Giovanni's Room (Book Theme)
+   ========================================= */
+.book-theme {
+    font-family: 'Playfair Display', serif;
+    color: var(--gio-text);
+    background-color: var(--gio-bg);
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), url('giovanni_bg.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    padding: 60px 20px;
+}
+
+.book-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    width: 100%;
+    animation: fadeInUp 1.5s ease-out;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    /* Asymmetric grid */
+    gap: 60px;
+    margin-top: 2rem;
+    align-items: start;
+}
+
+.book-header {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.book-header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gio-accent), transparent);
+}
+
+.book-title {
+    font-family: 'Cinzel', serif;
+    font-size: 5.5rem;
+    letter-spacing: 8px;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    color: var(--gio-text);
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    background: linear-gradient(to bottom, #fff, #a2917d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.book-author {
+    font-size: 2.2rem;
+    font-style: italic;
+    color: var(--gio-accent);
+    font-weight: 400;
+}
+
+/* Info Cards with updated look */
+.info-card {
+    background: rgba(20, 15, 12, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(196, 164, 132, 0.2);
+    padding: 40px;
+    border-radius: 2px;
+    /* Sharper corners for book theme */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.info-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--gio-accent);
+    transform: scaleY(0);
+    transition: transform 0.4s ease;
+    transform-origin: bottom;
+}
+
+.info-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+    border-color: var(--gio-accent);
+}
+
+.info-card:hover::before {
+    transform: scaleY(1);
+}
+
+.info-card h3 {
+    font-family: 'Cinzel', serif;
+    color: var(--gio-accent);
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+}
+
+.info-card p {
+    font-size: 1.15rem;
+    line-height: 1.9;
+    color: rgba(224, 213, 193, 0.9);
+    margin-bottom: 20px;
+}
+
+.book-cover-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    perspective: 1000px;
+    /* 3D effect context */
+}
+
+.book-cover-img {
+    max-width: 340px;
+    border-radius: 2px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8);
+    transform: rotateY(-15deg) rotateX(5deg);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.book-cover-img:hover {
+    transform: rotateY(0) rotateX(0) scale(1.02);
+    box-shadow: 0 30px 60px rgba(196, 164, 132, 0.2);
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.enter-btn-container {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin-top: 4rem;
+}
+
+.enter-btn {
+    position: relative;
+    display: inline-block;
+    padding: 25px 80px;
+    border: none;
+    color: var(--gio-bg);
+    background: var(--gio-text);
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    transition: all 0.4s ease;
+    clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+}
+
+.enter-btn:hover {
+    background: var(--gio-accent);
+    color: #fff;
+    transform: scale(1.05);
+}
+
+/* =========================================
+   Page 2: Portfolio (Creative Abstract Theme)
+   ========================================= */
+.kdrama-theme {
+    /* Using the new Abstract Creative Theme variables but keeping class name for compatibility */
+    background-color: var(--creative-bg-dark);
+    background-image: url('abstract_bg.png');
+    /* The new generated image */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: 'Outfit', sans-serif;
+    color: var(--creative-text);
+    min-height: 100vh;
+    padding: 40px 20px;
+    position: relative;
+}
+
+/* Abstract floating shapes overlay */
+.kdrama-theme::before,
+.kdrama-theme::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 0;
+    pointer-events: none;
+    animation: float 10s infinite alternate ease-in-out;
+}
+
+.kdrama-theme::before {
+    width: 400px;
+    height: 400px;
+    background: rgba(255, 189, 89, 0.15);
+    /* Yellow glow */
+    top: -100px;
+    left: -100px;
+}
+
+.kdrama-theme::after {
+    width: 500px;
+    height: 500px;
+    background: rgba(255, 154, 162, 0.1);
+    /* Pink glow */
+    bottom: -150px;
+    right: -150px;
+    animation-delay: -5s;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* Modern Glass Card */
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--creative-glass-border);
+    border-radius: 30px;
+    /* Softer, rounder */
+    padding: 60px;
+    box-shadow: 0 20px 80px rgba(0, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Add a subtle shine effect */
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+    transform: skewX(-20deg);
+    transition: 0.5s;
+    pointer-events: none;
+}
+
+.glass-card:hover::before {
+    left: 100%;
+    transition: 0.8s;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.back-home-btn {
+    position: absolute;
+    top: 40px;
+    left: 40px;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    transition: 0.3s;
+    backdrop-filter: blur(4px);
+}
+
+.back-home-btn:hover {
+    background: #fff;
+    color: #000;
+}
+
+.profile-img {
+    width: 200px;
+    height: 200px;
+    border-radius: 35% 65% 60% 40% / 40% 60% 40% 60%;
+    /* Organic blob shape */
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    margin-bottom: 2rem;
+    animation: morph 8s ease-in-out infinite;
+    transition: transform 0.3s;
+}
+
+.profile-img:hover {
+    transform: scale(1.05);
+}
+
+h1.name {
+    font-family: 'Playfair Display', serif;
+    /* Elegant serif contrast */
+    font-size: 4.5rem;
+    background: linear-gradient(45deg, var(--creative-secondary), var(--creative-primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.tagline {
+    font-size: 1.4rem;
+    color: var(--creative-accent);
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Section Headings */
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    color: #fff;
+    margin-bottom: 2.5rem;
+    text-align: center;
+    position: relative;
+    padding-bottom: 15px;
+    display: inline-block;
+    width: 100%;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: var(--creative-primary);
+    border-radius: 2px;
+}
+
+.section-content {
+    margin-bottom: 4rem;
+}
+
+/* Timeline */
+.timeline-item {
+    border-left: 2px solid rgba(255, 255, 255, 0.1);
+    padding-left: 30px;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.timeline-item::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    background: var(--creative-secondary);
+    border-radius: 50%;
+    position: absolute;
+    left: -9px;
+    top: 5px;
+    box-shadow: 0 0 10px var(--creative-secondary);
+}
+
+.timeline-title {
+    font-size: 1.4rem;
+    color: #fff;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.timeline-date {
+    font-size: 0.9rem;
+    color: var(--creative-accent);
+    margin-bottom: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.timeline-subtitle {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 15px;
+    font-style: normal;
+}
+
+ul li {
+    margin-bottom: 10px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.7);
+    list-style-type: none;
+    position: relative;
+    padding-left: 20px;
+}
+
+ul li::before {
+    content: '▹';
+    position: absolute;
+    left: 0;
+    color: var(--creative-primary);
+}
+
+/* Grid for Education/Certifications */
+.edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.edu-card {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: 0.3s;
+}
+
+.edu-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    /* Brighter on hover */
+    transform: translateY(-5px);
+    border-color: var(--creative-accent);
+}
+
+/* Contact Buttons as Abstract Pills */
+.contact-links {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.contact-links a {
+    text-decoration: none;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 12px 30px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-weight: 500;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.contact-links a:hover {
+    background: var(--creative-primary);
+    color: #000;
+    transform: scale(1.1);
+    box-shadow: 0 0 20px var(--creative-primary);
+    border-color: transparent;
+}
+
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    100% {
+        transform: translate(20px, 40px);
+    }
+}
+
+@keyframes morph {
+    0% {
+        border-radius: 35% 65% 60% 40% / 40% 60% 40% 60%;
+    }
+
+    33% {
+        border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%;
+    }
+
+    66% {
+        border-radius: 65% 35% 40% 60% / 60% 40% 60% 40%;
+    }
+
+    100% {
+        border-radius: 35% 65% 60% 40% / 40% 60% 40% 60%;
+    }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .book-content {
+        grid-template-columns: 1fr;
+    }
+
+    .book-title {
+        font-size: 3.5rem;
+    }
+
+    .glass-card {
+        padding: 30px;
+    }
+
+    h1.name {
+        font-size: 3rem;
+    }
+
+    .contact-links {
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+    }
+}
